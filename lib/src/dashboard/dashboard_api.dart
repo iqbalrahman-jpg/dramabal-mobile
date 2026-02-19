@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'portal_detail_response.dart';
 import 'portal_dashboard_response.dart';
 import 'portal_search_response.dart';
 import 'server_list_response.dart';
@@ -32,6 +33,16 @@ class DashboardApi {
       '$baseUrl/v1/$encodedName/search?name=${Uri.encodeQueryComponent(keyword)}',
     );
     return _get(uri, PortalSearchResponse.fromJson);
+  }
+
+  Future<PortalDetailResponse> fetchPortalDetail(
+    String appName,
+    String itemId,
+  ) async {
+    final encodedName = Uri.encodeComponent(appName);
+    final encodedId = Uri.encodeComponent(itemId);
+    final uri = Uri.parse('$baseUrl/v1/$encodedName/detail/$encodedId');
+    return _get(uri, PortalDetailResponse.fromJson);
   }
 
   Future<T> _get<T>(Uri uri, T Function(Map<String, dynamic>) parser) async {
