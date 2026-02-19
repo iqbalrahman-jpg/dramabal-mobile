@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import 'dashboard_api.dart';
 import 'portal_dashboard_response.dart';
-import 'search_placeholder_page.dart';
+import 'search_page.dart';
 
 class PortalDashboardPage extends StatefulWidget {
   const PortalDashboardPage({
@@ -43,7 +43,8 @@ class _PortalDashboardPageState extends State<PortalDashboardPage> {
   void _openSearchPage() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => SearchPlaceholderPage(portalName: widget.portalName),
+        builder: (_) =>
+            SearchPage(config: widget.config, portalName: widget.portalName),
       ),
     );
   }
