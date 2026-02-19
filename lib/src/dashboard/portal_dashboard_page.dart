@@ -155,15 +155,7 @@ class _PortalDashboardPageState extends State<PortalDashboardPage> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-                              child: Text(
-                                item.id,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
+                            const SizedBox(height: 10),
                           ],
                         ),
                       );
