@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
 import 'dashboard_api.dart';
+import 'episode_player_page.dart';
 import 'portal_detail_response.dart';
 
 class DetailPage extends StatefulWidget {
@@ -165,10 +166,27 @@ class _DetailPageState extends State<DetailPage> {
                     delegate: SliverChildBuilderDelegate((context, index) {
                       final episode = data.episodes[index];
                       return Card(
-                        child: Center(
-                          child: Text(
-                            '${episode.number}',
-                            style: const TextStyle(fontWeight: FontWeight.w600),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => EpisodePlayerPage(
+                                  config: widget.config,
+                                  portalName: widget.portalName,
+                                  episodes: data.episodes,
+                                  initialIndex: index,
+                                ),
+                              ),
+                            );
+                          },
+                          child: Center(
+                            child: Text(
+                              '${episode.number}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                         ),
                       );
