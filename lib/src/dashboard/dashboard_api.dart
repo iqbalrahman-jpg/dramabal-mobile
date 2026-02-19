@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'portal_dashboard_response.dart';
 import 'server_list_response.dart';
 
 class DashboardApi {
@@ -12,6 +13,16 @@ class DashboardApi {
 
   Future<ServerListResponse> fetchServerList() async {
     final uri = Uri.parse('$baseUrl/v1/server/list');
+    return _get(uri, ServerListResponse.fromJson);
+  }
+
+  Future<PortalDashboardResponse> fetchPortalDashboard(String appName) async {
+    final encodedName = Uri.encodeComponent(appName);
+    final uri = Uri.parse('$baseUrl/v1/$encodedName/dashboard');
+    return _get(uri, PortalDashboardResponse.fromJson);
+  }
+
+  Future<T> _get<T>(Uri uri, T Function(Map<String, dynamic>) parser) async {
     final client = _client ?? http.Client();
     final shouldCloseClient = _client == null;
 
@@ -25,7 +36,7 @@ class DashboardApi {
       if (decoded is! Map<String, dynamic>) {
         throw Exception('Invalid response format');
       }
-      return ServerListResponse.fromJson(decoded);
+      return parser(decoded);
     } finally {
       if (shouldCloseClient) {
         client.close();

@@ -5,7 +5,7 @@ void main() {
   testWidgets('portal page renders', (WidgetTester tester) async {
     await tester.pumpWidget(const DramabalApp());
 
-    expect(find.text('Portal Dashboard'), findsOneWidget);
+    expect(find.text('Movie Portal Selection'), findsOneWidget);
     expect(find.text('Total Items'), findsNothing);
   });
 }

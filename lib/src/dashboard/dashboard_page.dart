@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
 import 'dashboard_api.dart';
+import 'portal_dashboard_page.dart';
 import 'server_list_response.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -84,13 +85,26 @@ class _DashboardPageState extends State<DashboardPage> {
               itemBuilder: (context, index) {
                 final item = data.items[index];
                 return Card(
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Text(
-                        item,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => PortalDashboardPage(
+                            config: widget.config,
+                            portalName: item,
+                          ),
+                        ),
+                      );
+                    },
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          item,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ),
                   ),
